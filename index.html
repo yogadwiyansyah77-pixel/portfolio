@@ -2,8 +2,100 @@
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <title>Yoga Dwiyansyah Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slafina Artica Devi Portfolio</title>
     <script src="./support.js"></script>
+    <script>
+      (function () {
+        function init() {
+          if (document.getElementById("cursor-glow")) return;
+          var small = window.matchMedia("(max-width: 860px)").matches;
+          var size = small ? 160 : 240;
+          var reduce = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          var g = document.createElement("div");
+          g.id = "cursor-glow";
+          g.setAttribute("aria-hidden", "true");
+          g.style.cssText =
+            "position:fixed;top:0;left:0;width:" +
+            size +
+            "px;height:" +
+            size +
+            "px;" +
+            "margin:" +
+            -size / 2 +
+            "px 0 0 " +
+            -size / 2 +
+            "px;border-radius:50%;" +
+            "pointer-events:none;z-index:-1;opacity:0;will-change:transform;" +
+            "background:radial-gradient(circle,rgba(37,99,235,.38) 0%,rgba(37,99,235,0) 70%);" +
+            "filter:blur(60px);transition:opacity .8s ease;";
+          document.body.appendChild(g);
+
+          var tx = window.innerWidth / 2,
+            ty = window.innerHeight / 3;
+          var x = tx,
+            y = ty,
+            running = false,
+            hideTimer;
+
+          function frame() {
+            x += (tx - x) * (reduce ? 1 : 0.12);
+            y += (ty - y) * (reduce ? 1 : 0.12);
+            g.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+            if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) {
+              requestAnimationFrame(frame);
+            } else {
+              running = false;
+            }
+          }
+          function move(cx, cy) {
+            clearTimeout(hideTimer);
+            tx = cx;
+            ty = cy;
+            g.style.opacity = "1";
+            if (!running) {
+              running = true;
+              requestAnimationFrame(frame);
+            }
+          }
+
+          window.addEventListener(
+            "pointermove",
+            function (e) {
+              if (e.pointerType === "mouse" || e.pointerType === "pen")
+                move(e.clientX, e.clientY);
+            },
+            { passive: true },
+          );
+          document.addEventListener("mouseleave", function () {
+            g.style.opacity = "0";
+          });
+
+          function touch(e) {
+            var t = e.touches[0];
+            if (t) move(t.clientX, t.clientY);
+          }
+          window.addEventListener("touchstart", touch, { passive: true });
+          window.addEventListener("touchmove", touch, { passive: true });
+          window.addEventListener(
+            "touchend",
+            function () {
+              hideTimer = setTimeout(function () {
+                g.style.opacity = "0";
+              }, 900);
+            },
+            { passive: true },
+          );
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
+        }
+      })();
+    </script>
   </head>
   <body>
     <x-dc>
@@ -39,7 +131,7 @@
           .pg {
             font-family: Poppins, system-ui, sans-serif;
             color: #ffffff;
-            background: #0d0d12;
+            background: transparent;
             position: relative;
             overflow-x: hidden;
           }
@@ -340,6 +432,161 @@
             }
           }
 
+          /* ---------- RESPONSIVE TAMBAHAN ---------- */
+          html {
+            -webkit-text-size-adjust: 100%;
+          }
+          body {
+            overflow-x: hidden;
+          }
+          img {
+            max-width: 100%;
+          }
+
+          /* layar besar: jaga konten tetap proporsional */
+          @media (min-width: 1400px) {
+            .wrap {
+              max-width: 1240px;
+            }
+          }
+
+          /* tablet: 3 kolom jadi 2 kolom */
+          @media (min-width: 561px) and (max-width: 860px) {
+            .grid-3 {
+              grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+          }
+
+          /* tablet dan HP */
+          @media (max-width: 860px) {
+            #top {
+              padding-top: 48px !important;
+              padding-bottom: 56px !important;
+            }
+            .hero-grid {
+              gap: 36px !important;
+            }
+            .hero-visual {
+              height: auto !important;
+              padding: 10px 0;
+            }
+            .photo {
+              width: min(320px, 82%) !important;
+              height: auto !important;
+              aspect-ratio: 4 / 5;
+            }
+            .blob {
+              width: min(300px, 76%) !important;
+              height: auto !important;
+              aspect-ratio: 5 / 6;
+            }
+            .ring-rot {
+              width: min(360px, 92%) !important;
+              height: auto !important;
+              aspect-ratio: 1 / 1;
+            }
+            .soc-row {
+              justify-content: center !important;
+              flex-wrap: wrap;
+              margin-top: 28px !important;
+            }
+            .field {
+              font-size: 16px;
+            }
+            footer .wrap {
+              justify-content: center !important;
+              text-align: center;
+            }
+          }
+
+          /* HP kecil */
+          @media (max-width: 400px) {
+            .hero-name {
+              font-size: 34px !important;
+            }
+            .h2 {
+              font-size: 24px !important;
+            }
+            .wrap {
+              padding-left: 16px;
+              padding-right: 16px;
+            }
+          }
+
+          /* layar sentuh: target ikon lebih mudah diketuk */
+          @media (hover: none) {
+            .soc {
+              width: 40px;
+              height: 40px;
+            }
+          }
+
+          /* ---------- POLES MOBILE ---------- */
+          a,
+          button,
+          label {
+            -webkit-tap-highlight-color: transparent;
+          }
+          @media (max-width: 860px) {
+            /* hero: foto di atas, teks dan tombol rata tengah */
+            .hero-visual {
+              order: -1;
+            }
+            .hero-grid > div:first-child {
+              text-align: center;
+            }
+            .hero-grid > div:first-child .d3 {
+              justify-content: center;
+            }
+            .hero-grid .rule,
+            .hero-grid p {
+              margin-left: auto;
+              margin-right: auto;
+            }
+            .hero-grid .btn,
+            .hero-grid .btn-ghost {
+              flex: 1 1 150px;
+              justify-content: center;
+              text-align: center;
+            }
+
+            /* jarak antar bagian dan kartu lebih rapat */
+            section:not(#top) {
+              padding-top: 44px !important;
+              padding-bottom: 52px !important;
+            }
+            .card {
+              padding: 22px !important;
+            }
+
+            /* menu burger lebih enak dibaca dan diketuk */
+            #nav-t:checked ~ nav .nav-links {
+              background: rgba(13, 13, 18, 0.97);
+              backdrop-filter: blur(12px);
+              box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.6);
+            }
+            #nav-t:checked ~ nav .nav-links .nav-a {
+              font-size: 16px;
+              padding: 6px 0;
+            }
+            #nav-t:checked ~ nav .nav-links .btn-ghost {
+              justify-content: center;
+              text-align: center;
+              padding: 12px 16px !important;
+            }
+          }
+          @media (max-width: 560px) {
+            .photo {
+              width: min(250px, 72%) !important;
+            }
+            .blob {
+              width: min(230px, 66%) !important;
+            }
+            .ring-rot {
+              width: min(290px, 84%) !important;
+            }
+          }
+
           /* ---------- MOTION (only when the viewer allows it) ---------- */
           @media (prefers-reduced-motion: no-preference) {
             .prog {
@@ -623,7 +870,7 @@
             <a
               href="#top"
               style="font-weight: 700; font-size: 18px; color: #ffffff"
-              >Yoga<span class="accent">Dwiyansyah</span></a
+              >Slafina<span class="accent">Dwiyansyah</span></a
             >
             <div
               class="nav-links"
@@ -659,7 +906,7 @@
                 class="fx-up"
                 style="font-size: 22px; font-weight: 500; color: #ffffff"
               >
-                Hello Buds
+                Hello
               </div>
               <h1
                 class="hero-name"
@@ -671,8 +918,8 @@
                 "
               >
                 <span class="w">I</span> <span class="w">am</span>
-                <span class="w accent">Yoga</span>
-                <span class="w accent">Dwiyansyah</span>
+                <span class="w accent">Slafina</span>
+                <span class="w accent">Artica Devi</span>
               </h1>
               <div
                 style="
@@ -682,7 +929,7 @@
                   height: 24px;
                 "
               >
-                <span class="role">Network Engineer Enthusiast</span>
+                <span class="role">Reporter TVONE</span>
               </div>
               <div
                 class="rule"
@@ -708,16 +955,14 @@
                 "
               >
                 <!-- GANTI: taruh file CV (PDF) di folder yang sama dengan index.html, lalu sesuaikan nama file di href ini -->
-                <a
-                  class="btn"
-                  href="cvyoga.pdf"
-                  download="CV-Yoga-Dwiyansyah.pdf"
+                <a class="btn" href="cv.pdf" download="CV-Yoga-Dwiyansyah.pdf"
                   >Download CV <span class="arr">→</span></a
                 >
                 <a class="btn-ghost" href="#about">More</a>
               </div>
             </div>
             <div
+              class="hero-visual"
               style="
                 position: relative;
                 height: 420px;
@@ -757,8 +1002,8 @@
               >
                 Foto profil<br />(ganti dengan foto Anda)
                 <img
-                  src="fto1.png"
-                  alt="Foto Yoga Dwiyansyah"
+                  src="fto2.png"
+                  alt="Foto Slafina Artica Devi"
                   onerror="this.style.display = 'none'"
                   style="
                     position: absolute;
@@ -1345,7 +1590,7 @@
               padding-bottom: 28px;
             "
           >
-            <span style="font-weight: 600">Yoga Dwiyansyah</span>
+            <span style="font-weight: 600">Slafina Artica Devi</span>
             <div style="display: flex; gap: 10px">
               <a
                 class="soc"
@@ -1373,7 +1618,7 @@
               >
             </div>
             <span style="font-size: 13px; color: #5e5e74"
-              >© 2026 Yoga Dwiyansyah</span
+              >© 2026 Slafina Artica Devi</span
             >
           </div>
         </footer>
